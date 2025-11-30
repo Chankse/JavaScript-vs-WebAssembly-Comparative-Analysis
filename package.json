@@ -1,0 +1,42 @@
+{
+  "name": "thesis-js-vs-wasm",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev:js": "vite apps/js-rendering",
+    "dev:wasm": "vite apps/wasm-rendering",
+    "build:js": "vite build apps/js-rendering",
+    "build:wasm": "vite build apps/wasm-rendering",
+    "build": "npm run build:js && npm run build:wasm",
+    "preview:js": "vite preview --strictPort --port 5173 --open apps/js-rendering/dist",
+    "preview:wasm": "vite preview --strictPort --port 5174 --open apps/wasm-rendering/dist",
+    "wasm:build": "cd wasm-kernels/kernels/particles && wasm-pack build --target web --release",
+    "wasm:build:matrix": "cd wasm-kernels/kernels/matrix && wasm-pack build --target web --release",
+    "wasm:clean": "git clean -fdX wasm-kernels/**/pkg || true",
+    "dev:js-matrix": "vite apps/js-matrix",
+    "dev:wasm-matrix": "vite apps/wasm-matrix",
+    "bench": "node tools/bench-runner/index.mjs",
+    "bench:js:chromium": "node tools/bench-runner/index.mjs js-rendering chromium 15 400",
+    "bench:wasm:chromium": "node tools/bench-runner/index.mjs wasm-rendering chromium 15 400",
+    "bench:js:firefox": "node tools/bench-runner/index.mjs js-rendering firefox 15 400",
+    "bench:wasm:firefox": "node tools/bench-runner/index.mjs wasm-rendering firefox 15 400",
+    "sweep:js:chromium": "node tools/bench-runner/sweep.mjs js-rendering chromium",
+    "sweep:wasm:chromium": "node tools/bench-runner/sweep.mjs wasm-rendering chromium",
+    "sweep:js:firefox": "node tools/bench-runner/sweep.mjs js-rendering firefox",
+    "sweep:wasm:firefox": "node tools/bench-runner/sweep.mjs wasm-rendering firefox",
+    "charts": "node tools/charts/index.mjs",
+    "charts:rendering": "python tools/charts/rendering_charts.py",
+    "charts:matrix": "python tools/charts/matrix_charts.py",
+    "sweep:js-matrix:chromium": "node tools/bench-runner/matrix-sweep.mjs js-matrix chromium",
+    "sweep:wasm-matrix:chromium": "node tools/bench-runner/matrix-sweep.mjs wasm-matrix chromium"
+  },
+  "devDependencies": {
+    "playwright": "^1.56.0",
+    "typescript": "^5.6.0",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "pixi.js": "^8.1.5"
+  }
+}

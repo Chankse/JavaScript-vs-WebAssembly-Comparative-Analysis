@@ -1,0 +1,3 @@
+[workspace]
+members = ["kernels/particles", "kernels/matrix"]
+resolver = "2"
